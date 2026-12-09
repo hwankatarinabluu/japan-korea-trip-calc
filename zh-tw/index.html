@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 東京 vs. 大阪 vs. 首爾自由行預算比較計算機（USD / JPY / KRW） | CalcBench</title>
+  <meta name="description" content="以美元、日圓與韓元並列比較 2026 東京、大阪、首爾自由行旅費！自由調整人數、天數、住宿風格、機票、匯率、eSIM、主題樂園與交通卡。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcBench">
+  <meta property="og:title" content="2026 東京 vs. 大阪 vs. 首爾自由行預算比較計算機（USD / JPY / KRW）">
+  <meta property="og:description" content="免費互動式東亞旅遊預算計算機，並列比較東京、大阪與首爾旅費，支援自訂匯率、分類細項與一鍵分享。">
+  <meta property="og:url" content="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 東京 vs. 大阪 vs. 首爾自由行預算比較計算機（USD / JPY / KRW）">
+  <meta name="twitter:description" content="免費互動式東亞旅遊預算計算機，並列比較東京、大阪與首爾旅費，支援自訂匯率、分類細項與一鍵分享。">
+
+  <!-- Structured Data: WebApplication -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 東京 vs. 大阪 vs. 首爾自由行預算比較計算機",
+  "url": "https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalcBench",
+    "url": "https://hwankatarinabluu.github.io/calcbench/"
+  },
+  "description": "互動式 2026 旅遊預算試算工具，以 USD、JPY 與 KRW 比較東京、大阪、首爾的機票、住宿、餐飲、當地交通與行程花費。",
+  "inLanguage": "zh-Hant"
+}
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026 年 5 天自由行，東京、大阪還是首爾最省錢？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "以 2026 年參考匯率（1 美元 = 152 日圓、1,400 韓元）計算，5 天舒適中階行程中，首爾與大阪通常比東京便宜 12% 至 18%。價差主要來自東京市中心較高的飯店房價，而首爾則在當地交通與景點門票上最具價格優勢。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "日圓與韓元匯率變動會如何影響我的日韓自由行預算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "飯店、餐廳、地鐵車資與景點門票等當地消費皆以當地幣別計價（東京與大阪為 JPY，首爾為 KRW）。日圓或韓元走貶會直接壓低你的美元總花費，但以美元計價的國際機票不受影響。你可隨時修改上方匯率即時模擬。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "這款東京 vs. 大阪 vs. 首爾旅費計算機包含哪些花費？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "涵蓋五大項目：每人來回機票、住宿費（背包客以單人床位計算，中階與奢華以雙人房計算）、每日餐飲與咖啡廳、當地大眾運輸與計程車，以及景點門票與選配項目（如日本環球影城、東京迪士尼海洋、DMZ 一日遊、不限流量 eSIM 與機場快線交通卡）。"
+      }
+    }
+  ],
+  "inLanguage": "zh-Hant"
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --brand: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+
+      --tokyo: #e11d48;
+      --tokyo-soft: #fff1f2;
+      --tokyo-border: #fecdd3;
+
+      --osaka: #d97706;
+      --osaka-soft: #fffbeb;
+      --osaka-border: #fde68a;
+
+      --seoul: #2563eb;
+      --seoul-soft: #eff6ff;
+      --seoul-border: #bfdbfe;
+
+      --winner-bg: #ecfdf5;
+      --winner-border: #6ee7b7;
+      --winner-text: #065f46;
+      --winner-accent: #059669;
+
+      --cat-flights: #64748b;
+      --cat-hotels: #2563eb;
+      --cat-food: #f59e0b;
+      --cat-transit: #10b981;
+      --cat-activities: #8b5cf6;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cross-Navigation Bar */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topnav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--winner-accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 740px;
+    }
+
+    /* Presets Bar */
+    .presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .presets-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Card Primitive */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .controls-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .field-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    label.field-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field-value {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Range & Number Inputs */
+    input[type="range"] {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 6px 0 2px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .input-prefix,
+    .input-suffix {
+      position: absolute;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-prefix {
+      left: 11px;
+    }
+
+    .input-suffix {
+      right: 11px;
+    }
+
+    .num-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .num-input.has-prefix {
+      padding-left: 26px;
+    }
+
+    .num-input.has-suffix {
+      padding-right: 48px;
+    }
+
+    /* Travel Style Selector */
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .style-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .style-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .style-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg);
+    }
+
+    .style-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .style-name {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .style-meta {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* FX Rate Box */
+    .fx-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .fx-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .fx-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Add-on Toggles */
+    .addons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .addon-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .addon-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .addon-item.checked {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .addon-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .addon-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .addon-title {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .addon-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Best Value Summary Banner */
+    .winner-card {
+      background: var(--winner-bg);
+      border: 1.5px solid var(--winner-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .winner-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .winner-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--winner-text);
+      margin-bottom: 4px;
+    }
+
+    .winner-headline {
+      margin: 0 0 4px;
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .winner-detail {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--winner-text);
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .primary-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .primary-btn:hover {
+      background: #1e293b;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Visual Comparison Bars Card */
+    .bars-card {
+      margin-bottom: 18px;
+    }
+
+    .bars-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .bar-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 8px;
+      margin-bottom: 5px;
+      font-size: 0.86rem;
+    }
+
+    .bar-city {
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-total {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* 3-City Comparison Cards */
+    .cities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .cities-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .city-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .city-card.is-best {
+      border-color: var(--winner-accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .city-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .city-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .city-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .city-name {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .city-country {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .best-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--winner-bg);
+      border: 1px solid var(--winner-border);
+      color: var(--winner-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .city-total-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .city-usd {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .city-local {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .city-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .city-kpis strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .breakdown-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .breakdown-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .breakdown-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 8px;
+      font-size: 0.84rem;
+    }
+
+    .breakdown-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breakdown-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .breakdown-local {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .city-footnote {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Book & Save Affiliate Section */
+    .affiliate-card {
+      margin-bottom: 24px;
+    }
+
+    .affiliate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .affiliate-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .affiliate-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .partner-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .partner-tile:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .partner-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .partner-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .partner-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .partner-cta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .disclosure-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* FAQ Section */
+    .faq-card {
+      margin-bottom: 24px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+
+    details.faq-item summary {
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--brand);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <meta property="og:locale" content="zh_TW">
+<!-- I18N_HREFLANG_START -->
+  <link rel="alternate" hreflang="en" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/">
+  <link rel="alternate" hreflang="ja" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/ja/">
+  <link rel="alternate" hreflang="es-419" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/es-419/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">
+  <link rel="alternate" hreflang="x-default" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/">
+  <!-- I18N_HREFLANG_END -->
+<!-- I18N_STYLE_START -->
+  <style data-i18n-switcher="true">
+    .cb-lang-bar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(148,163,184,.2);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.2;position:relative;z-index:90;box-sizing:border-box;width:100%;}
+    .cb-lang-bar__label{color:#94a3b8;font-weight:600;margin-right:2px;user-select:none;}
+    .cb-lang-bar__link{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;color:#e2e8f0;text-decoration:none;border:1px solid rgba(148,163,184,.28);background:rgba(30,41,59,.65);transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap;font-weight:500;}
+    .cb-lang-bar__link:hover{background:rgba(59,130,246,.22);border-color:rgba(96,165,250,.65);color:#fff;}
+    .cb-lang-bar__link[aria-current="page"]{background:#2563eb;border-color:#3b82f6;color:#fff;font-weight:700;}
+    .cb-legal-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:7px 14px;background:#fefce8;border-bottom:1px solid #fde68a;color:#713f12;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.45;text-align:center;box-sizing:border-box;width:100%;}
+    .cb-legal-top__badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#854d0e;color:#fff;font-weight:700;font-size:11px;white-space:nowrap;}
+    .cb-legal-footer{max-width:1120px;margin:20px auto 28px;padding:16px 18px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.55;box-sizing:border-box;}
+    .cb-legal-footer__title{margin:0 0 8px;font-size:12.5px;font-weight:700;color:#0f172a;}
+    .cb-legal-footer__list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
+    @media (max-width:420px){.cb-lang-bar{padding:6px 8px;gap:4px;}.cb-lang-bar__link{padding:4px 7px;font-size:11.5px;}.cb-legal-top{padding:6px 10px;font-size:11.5px;}}
+  </style>
+  <!-- I18N_STYLE_END -->
+</head>
+<body>
+<!-- I18N_SWITCHER_START -->
+<nav class="cb-lang-bar" aria-label="選擇語言"><span class="cb-lang-bar__label" aria-hidden="true">&#127760;</span><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/" hreflang="en" lang="en">EN</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/ja/" hreflang="ja" lang="ja">日本語</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/es-419/" hreflang="es-419" lang="es-419">Español</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></nav>
+<!-- I18N_SWITCHER_END -->
+<!-- I18N_COMPLIANCE_TOP_START -->
+<div class="cb-legal-top" role="note" data-legal-lang="zh-tw"><span class="cb-legal-top__badge">【廣告／聯盟行銷揭露】</span><span>本頁包含合作推廣連結（公平交易法透明揭露）。本工具為獨立網站，與 OpenAI、Anthropic、Google、IRS 無官方合作關係。</span></div>
+<!-- I18N_COMPLIANCE_TOP_END -->
+<header class="topnav">
+    <nav class="topnav-inner" aria-label="CalcBench tools navigation">
+      <a class="brand" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span>CalcBench</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">首頁</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/ai-cost-calc/zh-tw/">AI 成本</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/">美國節稅 2026</a>
+        <a class="nav-link active" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/" aria-current="page">東京 vs. 大阪 vs. 首爾</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>100% 瀏覽器運算 · 免註冊</span>
+        <span class="pill">USD · JPY · KRW 即時拆解</span>
+        <span class="pill">2026 旅遊行情基準</span>
+      </div>
+      <h1>2026 東京 vs. 大阪 vs. 首爾自由行預算比較計算機</h1>
+      <p class="hero-sub">幾秒內比較日本與韓國三大人氣城市的真實旅費！調整人數、天數、住宿風格、機票、即時匯率與加購項目，立即看出哪座城市最符合你的 2026 預算。</p>
+
+      <div class="presets-bar" role="group" aria-label="Quick trip presets">
+        <span class="presets-label">快速範本：</span>
+        <button type="button" class="preset-btn active" data-preset="soloWinter">獨旅 5 天（冬季行程）</button>
+        <button type="button" class="preset-btn" data-preset="coupleMid">情侶 7 天（舒適中階）</button>
+        <button type="button" class="preset-btn" data-preset="family4">4 人家庭（6 天）</button>
+      </div>
+    </section>
+
+    <!-- Controls Section -->
+    <section class="controls-grid" aria-label="Trip budget inputs">
+      <div class="card">
+        <h2 class="section-title">行程基本設定</h2>
+        <p class="section-desc">調整同行人數、停留天數、住宿等級與預估來回機票價格。</p>
+
+        <div class="field-row field-group">
+          <div>
+            <div class="label-row">
+              <label class="field-label" for="travelersRange">旅遊人數</label>
+              <span class="field-value tabular" id="travelersOut">1 位旅客</span>
+            </div>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" id="travelersMinus" aria-label="Decrease travelers">−</button>
+              <input id="travelersRange" type="range" min="1" max="6" step="1" value="1" aria-label="Number of travelers">
+              <button type="button" class="step-btn" id="travelersPlus" aria-label="Increase travelers">+</button>
+            </div>
+            <div class="field-hint" id="roomHint">1 hotel room (or 1 bed for backpacker)</div>
+          </div>
+
+          <div>
+            <div class="label-row">
+              <label class="field-label" for="daysRange">旅遊天數</label>
+              <span class="field-value tabular" id="daysOut">5 天（4 晚）</span>
+            </div>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" id="daysMinus" aria-label="Decrease trip days">−</button>
+              <input id="daysRange" type="range" min="3" max="14" step="1" value="5" aria-label="Trip length in days">
+              <button type="button" class="step-btn" id="daysPlus" aria-label="Increase trip days">+</button>
+            </div>
+            <div class="field-hint">住宿費用以實際入住晚數計算（天數 − 1）</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <span class="field-label">旅遊風格</span>
+          </div>
+          <div class="style-grid" role="radiogroup" aria-label="Travel style">
+            <button type="button" class="style-btn" data-style="backpacker" role="radio" aria-checked="false">
+              <span class="style-name">背包客／省錢派</span>
+              <span class="style-meta">青旅、街邊美食、地鐵</span>
+            </button>
+            <button type="button" class="style-btn active" data-style="mid" role="radio" aria-checked="true">
+              <span class="style-name">舒適中階旅宿</span>
+              <span class="style-meta">3–4 星飯店、咖啡廳、居酒屋</span>
+            </button>
+            <button type="button" class="style-btn" data-style="luxury" role="radio" aria-checked="false">
+              <span class="style-name">精品／奢華體驗</span>
+              <span class="style-meta">五星設計飯店、精緻餐飲</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label class="field-label" for="flightInput">每人來回機票預算（美元）</label>
+            <span class="field-value tabular" id="flightTotalHint">機票總計：$900</span>
+          </div>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input id="flightInput" class="num-input has-prefix tabular" type="number" min="0" max="15000" step="25" value="900">
+          </div>
+          <div class="field-hint">三座城市套用相同機票基準以利公平比較；若使用哩程兌換或只想比較當地消費，請設為 $0。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">匯率與選配加購項目</h2>
+        <p class="section-desc">當地物價會依照你編輯的參考匯率即時換算。</p>
+
+        <div class="fx-box">
+          <div class="fx-header">
+            <span class="fx-title">可編輯參考匯率（1 USD =）</span>
+            <button type="button" class="link-btn" id="resetFxBtn">重設 2026 預設值</button>
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-hint" for="jpyRateInput" style="display:block;margin-bottom:4px;font-weight:700;color:var(--text-secondary);">日圓（JPY）</label>
+              <div class="input-wrap">
+                <input id="jpyRateInput" class="num-input has-suffix tabular" type="number" min="50" max="400" step="1" value="152">
+                <span class="input-suffix">JPY</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-hint" for="krwRateInput" style="display:block;margin-bottom:4px;font-weight:700;color:var(--text-secondary);">韓元（KRW）</label>
+              <div class="input-wrap">
+                <input id="krwRateInput" class="num-input has-suffix tabular" type="number" min="500" max="3000" step="10" value="1400">
+                <span class="input-suffix">KRW</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-hint" style="margin-top:6px;">可編輯參考匯率（預設 152 JPY / 1,400 KRW），非銀行即時掛牌報價。</div>
+        </div>
+
+        <div class="addons-list" role="group" aria-label="Optional trip add-ons">
+          <label class="addon-item" id="addonParkWrap">
+            <input type="checkbox" id="addonPark">
+            <span class="addon-copy">
+              <span class="addon-title">主題樂園／一日遊</span>
+              <span class="addon-sub">迪士尼海洋／環球影城／DMZ 與南怡島行程（約 $75–$110/人）</span>
+            </span>
+          </label>
+          <label class="addon-item checked" id="addonEsimWrap">
+            <input type="checkbox" id="addonEsim" checked>
+            <span class="addon-copy">
+              <span class="addon-title">不限流量 eSIM 上網</span>
+              <span class="addon-sub">每位旅客高速行動上網（約 $3–$3.50/天）</span>
+            </span>
+          </label>
+          <label class="addon-item checked" id="addonTransitWrap">
+            <input type="checkbox" id="addonTransit" checked>
+            <span class="addon-copy">
+              <span class="addon-title">機場快線＋市區交通卡</span>
+              <span class="addon-sub">成田特快／HARUKA／AREX 機場鐵路＋地鐵券（約 $32–$55/人）</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Value Summary Card -->
+    <section class="winner-card" aria-live="polite" aria-label="Best value summary">
+      <div>
+        <div class="winner-eyebrow">CP 值最高首選</div>
+        <h2 class="winner-headline" id="winnerHeadline">首爾 is the best value at $1,847</h2>
+        <p class="winner-detail" id="winnerDetail">Saves $311 (14.4%) compared to 東京 and $25 compared to 大阪 — $369/人/天.</p>
+      </div>
+      <div class="share-actions">
+        <button type="button" class="primary-btn" id="shareBtn">
+          <span aria-hidden="true">&#128203;</span>
+          <span>複製旅遊預算分享</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Visual Cost Comparison Bars -->
+    <section class="card bars-card" aria-label="Visual cost breakdown comparison">
+      <div class="bars-header">
+        <div>
+          <h2 class="section-title" style="margin-bottom:2px;">總旅費比較圖（美元）</h2>
+          <p class="section-desc" style="margin:0;">依費用類別堆疊呈現，一眼看懂東京、大阪與首爾的開銷差異。</p>
+        </div>
+        <div class="legend" aria-label="Category color legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--cat-flights);"></span>機票</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--cat-hotels);"></span>住宿</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--cat-food);"></span>餐飲與咖啡廳</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--cat-transit);"></span>當地交通</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--cat-activities);"></span>行程／eSIM</span>
+        </div>
+      </div>
+      <div class="bar-rows" id="visualBars"></div>
+    </section>
+
+    <!-- Side-by-Side City Cards -->
+    <section class="cities-grid" id="citiesGrid" aria-label="東京 vs. 大阪 vs. 首爾 side-by-side comparison"></section>
+
+    <!-- Book & Save Affiliate Section -->
+    <section class="card affiliate-card" aria-label="Global travel booking partners">
+      <h2 class="section-title">預訂省錢必備（旅遊票券與 eSIM）</h2>
+      <p class="section-desc" style="margin-bottom:0;">旺季出發前搶先搞定日韓飯店、鐵路周遊券、主題樂園門票與即買即用 eSIM。</p>
+
+      <div class="affiliate-grid">
+        <a class="partner-tile" data-affiliate-key="klook" href="https://www.klook.com/" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <span class="partner-tag">門票與鐵路交通</span>
+            <h3 class="partner-name">Klook</h3>
+            <p class="partner-desc">日本環球影城、東京迪士尼海洋、DMZ 行程、成田特快與 AREX 車票。</p>
+          </div>
+          <span class="partner-cta">查看票券 →</span>
+        </a>
+
+        <a class="partner-tile" data-affiliate-key="tripcom" href="https://www.trip.com/" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <span class="partner-tag">機票與飯店</span>
+            <h3 class="partner-name">Trip.com Global</h3>
+            <p class="partner-desc">比較東亞機票、新幹線車票與機加酒優惠方案。</p>
+          </div>
+          <span class="partner-cta">查詢票價 →</span>
+        </a>
+
+        <a class="partner-tile" data-affiliate-key="agoda" href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <span class="partner-tag">亞洲飯店比價</span>
+            <h3 class="partner-name">Agoda</h3>
+            <p class="partner-desc">東京、大阪與首爾商務飯店、精品旅宿完整房源比價。</p>
+          </div>
+          <span class="partner-cta">比較飯店 →</span>
+        </a>
+
+        <a class="partner-tile" data-affiliate-key="airalo" href="https://www.airalo.com/" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <span class="partner-tag">旅遊 eSIM 上網</span>
+            <h3 class="partner-name">Airalo eSIM</h3>
+            <p class="partner-desc">抵達前先開通日本／韓國 5G 行動上網，免換實體 SIM 卡。</p>
+          </div>
+          <span class="partner-cta">查看 eSIM 方案 →</span>
+        </a>
+
+        <a class="partner-tile" data-affiliate-key="getyourguide" href="https://www.getyourguide.com/" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <span class="partner-tag">當地一日遊</span>
+            <h3 class="partner-name">GetYourGuide</h3>
+            <p class="partner-desc">富士山一日遊、京都深度散步與首爾街頭美食導覽。</p>
+          </div>
+          <span class="partner-cta">瀏覽行程 →</span>
+        </a>
+      </div>
+
+      <div class="disclosure-box" role="note" aria-label="FTC Affiliate Disclosure">
+        <strong>聯盟行銷揭露聲明（FTC）：</strong> 上方預訂省錢區塊中的部分連結可能為聯盟行銷連結。透過連結預訂不會增加你的任何費用，CalcBench 則可能獲得少量分潤。所有預算公式、預設行情與城市排名均保持獨立並可自由編輯。
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="card faq-card" aria-label="Frequently asked questions">
+      <h2 class="section-title">常見問題</h2>
+      <p class="section-desc" style="margin-bottom:0;">2026 日本與韓國自由行預算估算方式與省錢重點。</p>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2026 年 5 天自由行，東京、大阪還是首爾最省錢？</summary>
+          <p>以 2026 年參考匯率（1 美元 = 152 日圓、1,400 韓元）計算，5 天舒適中階行程中，首爾與大阪通常比東京便宜 12% 至 18%。價差主要來自東京市中心較高的飯店房價，而首爾則在當地交通與景點門票上最具價格優勢。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>日圓與韓元匯率變動會如何影響我的日韓自由行預算？</summary>
+          <p>飯店、餐廳、地鐵車資與景點門票等當地消費皆以當地幣別計價（東京與大阪為 JPY，首爾為 KRW）。日圓或韓元走貶會直接壓低你的美元總花費，但以美元計價的國際機票不受影響。你可隨時修改上方匯率即時模擬。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>這款東京 vs. 大阪 vs. 首爾旅費計算機包含哪些花費？</summary>
+          <p>涵蓋五大項目：每人來回機票、住宿費（背包客以單人床位計算，中階與奢華以雙人房計算）、每日餐飲與咖啡廳、當地大眾運輸與計程車，以及景點門票與選配項目（如日本環球影城、東京迪士尼海洋、DMZ 一日遊、不限流量 eSIM 與機場快線交通卡）。</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>CalcBench</strong> · 免費純瀏覽器計算機。試算金額僅供行程規劃參考，實際費用會依淡旺季與訂購日期而異。
+      </div>
+      <div class="footer-links">
+        <a href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">CalcBench 首頁</a>
+        <a href="https://hwankatarinabluu.github.io/ai-cost-calc/zh-tw/">AI 成本計算機</a>
+        <a href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/">美國節稅 2026</a>
+        <a href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">東京 vs. 大阪 vs. 首爾</a>
+      </div>
+    </footer>
+<!-- I18N_COMPLIANCE_FOOTER_START -->
+<aside class="cb-legal-footer" role="note" aria-label="法令揭露、隱私保護與免責聲明（台灣／香港：公平交易法）" data-legal-footer="zh-tw"><p class="cb-legal-footer__title">法令揭露、隱私保護與免責聲明（台灣／香港：公平交易法）</p><ul class="cb-legal-footer__list"><li>公平交易法揭露：【廣告／聯盟行銷揭露】本頁包含合作推廣連結。透過推薦連結申辦或預訂可能為 CalcBench 帶來分潤，但不會增加你的任何費用，亦不影響計算公式的客觀性。</li><li>隱私保護：100% 本機瀏覽器運算，不使用 Cookie、不載入第三方分析追蹤或外部 CDN／字型，也不永久儲存任何資料；輸入內容僅暫存於瀏覽器記憶體，關閉分頁即銷毀。</li><li>商標非關聯聲明：本工具為獨立開發之免費試算工具，與 OpenAI、Anthropic、Google 或美國 IRS 無從屬或官方合作關係。</li><li>使用地區聲明：本服務針對非歐盟地區（美國、日本、台灣／香港及美洲）使用者設計，並非為歐盟／歐洲經濟區（EEA）境內使用而提供。</li></ul></aside>
+<!-- I18N_COMPLIANCE_FOOTER_END -->
+</main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.AFFILIATE_LINKS = {
+      klook: "https://www.klook.com/", /* REPLACE_WITH_AFFILIATE_LINK */
+      tripcom: "https://www.trip.com/", /* REPLACE_WITH_AFFILIATE_LINK */
+      agoda: "https://www.agoda.com/", /* REPLACE_WITH_AFFILIATE_LINK */
+      airalo: "https://www.airalo.com/", /* REPLACE_WITH_AFFILIATE_LINK */
+      getyourguide: "https://www.getyourguide.com/" /* REPLACE_WITH_AFFILIATE_LINK */
+    };
+
+    const TOOL_URL = "https://hwankatarinabluu.github.io/japan-korea-trip-calc/";
+    const DEFAULT_FX = { jpy: 152, krw: 1400 };
+
+    const PRESETS = {
+      soloWinter: {
+        label: "Solo 5-Day Winter Trip",
+        travelers: 1,
+        days: 5,
+        style: "mid",
+        flightUsd: 900,
+        jpyRate: 152,
+        krwRate: 1400,
+        addons: { park: false, esim: true, transit: true }
+      },
+      coupleMid: {
+        label: "Couple 7-Day Mid-Range",
+        travelers: 2,
+        days: 7,
+        style: "mid",
+        flightUsd: 950,
+        jpyRate: 152,
+        krwRate: 1400,
+        addons: { park: true, esim: true, transit: true }
+      },
+      family4: {
+        label: "Family of 4 (6 Days)",
+        travelers: 4,
+        days: 6,
+        style: "mid",
+        flightUsd: 900,
+        jpyRate: 152,
+        krwRate: 1400,
+        addons: { park: true, esim: true, transit: true }
+      }
+    };
+
+    const STYLE_LABELS = {
+      backpacker: "Backpacker",
+      mid: "Mid-Range Comfort",
+      luxury: "Boutique-Luxury"
+    };
+
+    // Baseline local-currency rates (JPY for Tokyo/Osaka, KRW for Seoul).
+    // Hotel is per bed/night for backpacker, per double room/night for mid & luxury.
+    const CITY_RATES = {
+      tokyo: {
+        id: "tokyo",
+        name: "Tokyo",
+        country: "Japan",
+        currency: "JPY",
+        symbol: "¥",
+        color: "#e11d48",
+        parkLabel: "DisneySea / Mt. Fuji",
+        transitPassLabel: "Narita Express + Subway",
+        styles: {
+          backpacker: { hotel: 7600, food: 4560, transit: 1520, activities: 1520 },
+          mid:        { hotel: 25840, food: 9880, transit: 2432, activities: 3040 },
+          luxury:     { hotel: 60800, food: 24320, transit: 6840, activities: 7600 }
+        },
+        addons: {
+          parkPerPerson: 16720,
+          esimPerPersonDay: 532,
+          transitPassPerPerson: 8360
+        }
+      },
+      osaka: {
+        id: "osaka",
+        name: "Osaka",
+        country: "Japan",
+        currency: "JPY",
+        symbol: "¥",
+        color: "#d97706",
+        parkLabel: "USJ / Kyoto Day Trip",
+        transitPassLabel: "Haruka Express + Metro",
+        styles: {
+          backpacker: { hotel: 5700, food: 4180, transit: 1216, activities: 1216 },
+          mid:        { hotel: 18240, food: 8740, transit: 1976, activities: 2432 },
+          luxury:     { hotel: 44080, food: 19760, transit: 5320, activities: 6080 }
+        },
+        addons: {
+          parkPerPerson: 15200,
+          esimPerPersonDay: 532,
+          transitPassPerPerson: 6384
+        }
+      },
+      seoul: {
+        id: "seoul",
+        name: "Seoul",
+        country: "South Korea",
+        currency: "KRW",
+        symbol: "₩",
+        color: "#2563eb",
+        parkLabel: "DMZ / Nami Island Tour",
+        transitPassLabel: "AREX Express + Transit Card",
+        styles: {
+          backpacker: { hotel: 49000, food: 35000, transit: 8400, activities: 9800 },
+          mid:        { hotel: 175000, food: 77000, transit: 15400, activities: 19600 },
+          luxury:     { hotel: 420000, food: 182000, transit: 39200, activities: 49000 }
+        },
+        addons: {
+          parkPerPerson: 105000,
+          esimPerPersonDay: 4200,
+          transitPassPerPerson: 44800
+        }
+      }
+    };
+
+    const CATEGORY_META = [
+      { key: "flights", label: "Flights", color: "var(--cat-flights)" },
+      { key: "hotels", label: "Hotels", color: "var(--cat-hotels)" },
+      { key: "food", label: "Food & Cafes", color: "var(--cat-food)" },
+      { key: "transit", label: "Local Transit", color: "var(--cat-transit)" },
+      { key: "activities", label: "Activities / eSIM", color: "var(--cat-activities)" }
+    ];
+
+    function clamp(num, min, max, fallback) {
+      const n = Number(num);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function calculateTripBudgets(input) {
+      const travelers = Math.round(clamp(input.travelers, 1, 6, 1));
+      const days = Math.round(clamp(input.days, 3, 14, 5));
+      const nights = Math.max(1, days - 1);
+      const style = CITY_RATES.tokyo.styles[input.style] ? input.style : "mid";
+      const flightUsdPerPerson = clamp(input.flightUsd, 0, 15000, 900);
+      const jpyRate = clamp(input.jpyRate, 50, 400, DEFAULT_FX.jpy);
+      const krwRate = clamp(input.krwRate, 500, 3000, DEFAULT_FX.krw);
+      const addons = {
+        park: Boolean(input.addons && input.addons.park),
+        esim: Boolean(input.addons && input.addons.esim),
+        transit: Boolean(input.addons && input.addons.transit)
+      };
+
+      const hotelUnits = style === "backpacker" ? travelers : Math.ceil(travelers / 2);
+      const cityOrder = ["tokyo", "osaka", "seoul"];
+
+      const results = cityOrder.map(function (cityKey) {
+        const city = CITY_RATES[cityKey];
+        const tier = city.styles[style];
+        const fx = city.currency === "JPY" ? jpyRate : krwRate;
+
+        const flightsUsd = flightUsdPerPerson * travelers;
+        const flightsLocal = Math.round(flightsUsd * fx);
+
+        const hotelsLocal = tier.hotel * hotelUnits * nights;
+        const foodLocal = tier.food * travelers * days;
+        const transitBaseLocal = tier.transit * travelers * days;
+        const transitAddonLocal = addons.transit ? city.addons.transitPassPerPerson * travelers : 0;
+        const transitLocal = transitBaseLocal + transitAddonLocal;
+
+        const activitiesBaseLocal = tier.activities * travelers * days;
+        const parkAddonLocal = addons.park ? city.addons.parkPerPerson * travelers : 0;
+        const esimAddonLocal = addons.esim ? city.addons.esimPerPersonDay * travelers * days : 0;
+        const activitiesLocal = activitiesBaseLocal + parkAddonLocal + esimAddonLocal;
+
+        const breakdown = {
+          flights: { usd: flightsUsd, local: flightsLocal },
+          hotels: { usd: hotelsLocal / fx, local: hotelsLocal },
+          food: { usd: foodLocal / fx, local: foodLocal },
+          transit: { usd: transitLocal / fx, local: transitLocal },
+          activities: { usd: activitiesLocal / fx, local: activitiesLocal }
+        };
+
+        const landUsd = breakdown.hotels.usd + breakdown.food.usd + breakdown.transit.usd + breakdown.activities.usd;
+        const totalUsd = flightsUsd + landUsd;
+        const totalLocal = flightsLocal + hotelsLocal + foodLocal + transitLocal + activitiesLocal;
+        const perPersonPerDayUsd = totalUsd / (travelers * days);
+
+        return {
+          id: city.id,
+          name: city.name,
+          country: city.country,
+          currency: city.currency,
+          symbol: city.symbol,
+          color: city.color,
+          parkLabel: city.parkLabel,
+          transitPassLabel: city.transitPassLabel,
+          fx: fx,
+          totalUsd: totalUsd,
+          landUsd: landUsd,
+          totalLocal: totalLocal,
+          perPersonPerDayUsd: perPersonPerDayUsd,
+          breakdown: breakdown
+        };
+      });
+
+      const sorted = results.slice().sort(function (a, b) {
+        return a.totalUsd - b.totalUsd;
+      });
+      const best = sorted[0];
+      const runnerUp = sorted[1];
+      const priciest = sorted[sorted.length - 1];
+
+      return {
+        meta: {
+          travelers: travelers,
+          days: days,
+          nights: nights,
+          hotelUnits: hotelUnits,
+          hotelUnitLabel: style === "backpacker"
+            ? (hotelUnits === 1 ? "1 hostel bed" : hotelUnits + " hostel beds")
+            : (hotelUnits === 1 ? "1 hotel room" : hotelUnits + " hotel rooms"),
+          style: style,
+          styleLabel: STYLE_LABELS[style],
+          flightUsdPerPerson: flightUsdPerPerson,
+          jpyRate: jpyRate,
+          krwRate: krwRate,
+          addons: addons
+        },
+        cities: results,
+        bestId: best.id,
+        best: best,
+        runnerUp: runnerUp,
+        priciest: priciest,
+        maxTotalUsd: priciest.totalUsd
+      };
+    }
+
+    function fmtUsd(amount) {
+      return "$" + Math.round(amount).toLocaleString("en-US");
+    }
+
+    function fmtLocal(amount, symbol) {
+      return symbol + Math.round(amount).toLocaleString("en-US");
+    }
+
+    function buildShareText(calc) {
+      const m = calc.meta;
+      const lines = [
+        "2026 East Asia Trip Budget (" + m.travelers + (m.travelers === 1 ? " traveler" : " travelers") + ", " + m.days + " days, " + m.styleLabel + ")",
+        "FX: 1 USD = " + m.jpyRate + " JPY | " + m.krwRate.toLocaleString("en-US") + " KRW · Flights: " + fmtUsd(m.flightUsdPerPerson) + "/person"
+      ];
+      calc.cities.forEach(function (c) {
+        const tag = c.id === calc.bestId ? " [Best Value]" : "";
+        lines.push(
+          "- " + c.name + ": " + fmtUsd(c.totalUsd) + " (" + fmtLocal(c.totalLocal, c.symbol) + ") · " + fmtUsd(c.perPersonPerDayUsd) + "/person/day" + tag
+        );
+      });
+      const savings = calc.priciest.totalUsd - calc.best.totalUsd;
+      lines.push("Best Value Pick: " + calc.best.name + " (saves " + fmtUsd(savings) + " vs " + calc.priciest.name + ")");
+      lines.push("Compare your own trip: " + TOOL_URL);
+      return lines.join("\n");
+    }
+
+    if (typeof document !== "undefined") {
+      (function initApp() {
+        const state = {
+          travelers: PRESETS.soloWinter.travelers,
+          days: PRESETS.soloWinter.days,
+          style: PRESETS.soloWinter.style,
+          flightUsd: PRESETS.soloWinter.flightUsd,
+          jpyRate: PRESETS.soloWinter.jpyRate,
+          krwRate: PRESETS.soloWinter.krwRate,
+          addons: {
+            park: PRESETS.soloWinter.addons.park,
+            esim: PRESETS.soloWinter.addons.esim,
+            transit: PRESETS.soloWinter.addons.transit
+          },
+          activePreset: "soloWinter"
+        };
+
+        const els = {
+          travelersRange: document.getElementById("travelersRange"),
+          travelersOut: document.getElementById("travelersOut"),
+          travelersMinus: document.getElementById("travelersMinus"),
+          travelersPlus: document.getElementById("travelersPlus"),
+          roomHint: document.getElementById("roomHint"),
+          daysRange: document.getElementById("daysRange"),
+          daysOut: document.getElementById("daysOut"),
+          daysMinus: document.getElementById("daysMinus"),
+          daysPlus: document.getElementById("daysPlus"),
+          flightInput: document.getElementById("flightInput"),
+          flightTotalHint: document.getElementById("flightTotalHint"),
+          jpyRateInput: document.getElementById("jpyRateInput"),
+          krwRateInput: document.getElementById("krwRateInput"),
+          resetFxBtn: document.getElementById("resetFxBtn"),
+          addonPark: document.getElementById("addonPark"),
+          addonEsim: document.getElementById("addonEsim"),
+          addonTransit: document.getElementById("addonTransit"),
+          addonParkWrap: document.getElementById("addonParkWrap"),
+          addonEsimWrap: document.getElementById("addonEsimWrap"),
+          addonTransitWrap: document.getElementById("addonTransitWrap"),
+          winnerHeadline: document.getElementById("winnerHeadline"),
+          winnerDetail: document.getElementById("winnerDetail"),
+          visualBars: document.getElementById("visualBars"),
+          citiesGrid: document.getElementById("citiesGrid"),
+          shareBtn: document.getElementById("shareBtn"),
+          toast: document.getElementById("toast"),
+          presetBtns: Array.prototype.slice.call(document.querySelectorAll(".preset-btn")),
+          styleBtns: Array.prototype.slice.call(document.querySelectorAll(".style-btn"))
+        };
+
+        // Wire affiliate links from window.AFFILIATE_LINKS
+        Array.prototype.forEach.call(document.querySelectorAll("[data-affiliate-key]"), function (anchor) {
+          const key = anchor.getAttribute("data-affiliate-key");
+          if (window.AFFILIATE_LINKS && window.AFFILIATE_LINKS[key]) {
+            anchor.setAttribute("href", window.AFFILIATE_LINKS[key]);
+          }
+        });
+
+        let lastCalc = null;
+        let toastTimer = null;
+
+        function showToast(msg) {
+          els.toast.textContent = msg;
+          els.toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            els.toast.classList.remove("show");
+          }, 2600);
+        }
+
+        function syncControls() {
+          els.travelersRange.value = String(state.travelers);
+          els.travelersMinus.disabled = state.travelers <= 1;
+          els.travelersPlus.disabled = state.travelers >= 6;
+          els.daysRange.value = String(state.days);
+          els.daysMinus.disabled = state.days <= 3;
+          els.daysPlus.disabled = state.days >= 14;
+          if (document.activeElement !== els.flightInput) {
+            els.flightInput.value = String(state.flightUsd);
+          }
+          if (document.activeElement !== els.jpyRateInput) {
+            els.jpyRateInput.value = String(state.jpyRate);
+          }
+          if (document.activeElement !== els.krwRateInput) {
+            els.krwRateInput.value = String(state.krwRate);
+          }
+
+          els.addonPark.checked = state.addons.park;
+          els.addonEsim.checked = state.addons.esim;
+          els.addonTransit.checked = state.addons.transit;
+          els.addonParkWrap.classList.toggle("checked", state.addons.park);
+          els.addonEsimWrap.classList.toggle("checked", state.addons.esim);
+          els.addonTransitWrap.classList.toggle("checked", state.addons.transit);
+
+          els.styleBtns.forEach(function (btn) {
+            const isActive = btn.getAttribute("data-style") === state.style;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-checked", isActive ? "true" : "false");
+          });
+
+          els.presetBtns.forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-preset") === state.activePreset);
+          });
+        }
+
+        function render() {
+          syncControls();
+          const calc = calculateTripBudgets(state);
+          lastCalc = calc;
+          const m = calc.meta;
+
+          els.travelersOut.textContent = m.travelers + (m.travelers === 1 ? " traveler" : " travelers");
+          els.roomHint.textContent = m.hotelUnitLabel + " × " + m.nights + (m.nights === 1 ? " night" : " nights");
+          els.daysOut.textContent = m.days + " days (" + m.nights + " nights)";
+          els.flightTotalHint.textContent = "Total flights: " + fmtUsd(m.flightUsdPerPerson * m.travelers);
+
+          // Best Value Pick banner
+          const saveMax = calc.priciest.totalUsd - calc.best.totalUsd;
+          const savePct = calc.priciest.totalUsd > 0 ? ((saveMax / calc.priciest.totalUsd) * 100).toFixed(1) : "0.0";
+          const saveSecond = calc.runnerUp.totalUsd - calc.best.totalUsd;
+
+          els.winnerHeadline.textContent =
+            calc.best.name + " is the best value at " + fmtUsd(calc.best.totalUsd) +
+            " (" + fmtLocal(calc.best.totalLocal, calc.best.symbol) + ")";
+          els.winnerDetail.textContent =
+            "Saves " + fmtUsd(saveMax) + " (" + savePct + "%) vs " + calc.priciest.name +
+            " and " + fmtUsd(saveSecond) + " vs " + calc.runnerUp.name +
+            " — " + fmtUsd(calc.best.perPersonPerDayUsd) + "/person/day.";
+
+          // Visual Stacked Bars
+          const maxTotal = Math.max(calc.maxTotalUsd, 1);
+          els.visualBars.innerHTML = calc.cities.map(function (c) {
+            const segs = CATEGORY_META.map(function (cat) {
+              const pct = (c.breakdown[cat.key].usd / maxTotal) * 100;
+              return '<div class="bar-seg" style="width:' + pct.toFixed(2) + '%;background:' + cat.color + ';" title="' + cat.label + ": " + fmtUsd(c.breakdown[cat.key].usd) + '"></div>';
+            }).join("");
+
+            const badge = c.id === calc.bestId
+              ? '<span class="best-badge">Best Value</span>'
+              : '<span class="diff-badge">+' + fmtUsd(c.totalUsd - calc.best.totalUsd) + '</span>';
+
+            return (
+              '<div class="bar-row">' +
+                '<div class="bar-row-top">' +
+                  '<span class="bar-city">' +
+                    '<span class="city-dot" style="background:' + c.color + ';"></span>' +
+                    c.name + " " + badge +
+                  '</span>' +
+                  '<span class="bar-total tabular">' + fmtUsd(c.totalUsd) + ' <span class="breakdown-local">(' + fmtLocal(c.totalLocal, c.symbol) + ')</span></span>' +
+                '</div>' +
+                '<div class="bar-track" role="img" aria-label="' + c.name + ' total ' + fmtUsd(c.totalUsd) + '">' + segs + '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          // Side-by-Side City Cards
+          els.citiesGrid.innerHTML = calc.cities.map(function (c) {
+            const isBest = c.id === calc.bestId;
+            const diffUsd = c.totalUsd - calc.best.totalUsd;
+            const statusPill = isBest
+              ? '<span class="best-badge">Best Value Pick</span>'
+              : '<span class="diff-badge">+' + fmtUsd(diffUsd) + ' vs ' + calc.best.name + '</span>';
+
+            const rowsHtml = CATEGORY_META.map(function (cat) {
+              const item = c.breakdown[cat.key];
+              const sharePct = c.totalUsd > 0 ? Math.min(100, (item.usd / c.totalUsd) * 100) : 0;
+              let labelText = cat.label;
+              if (cat.key === "hotels") {
+                labelText = "Hotels (" + m.nights + "n)";
+              } else if (cat.key === "transit" && m.addons.transit) {
+                labelText = "Transit + Express";
+              } else if (cat.key === "activities" && (m.addons.park || m.addons.esim)) {
+                labelText = m.addons.park && m.addons.esim
+                  ? "Activities, Park & eSIM"
+                  : (m.addons.park ? "Activities & Park" : "Activities & eSIM");
+              }
+
+              return (
+                '<li class="breakdown-row">' +
+                  '<div class="breakdown-top">' +
+                    '<span class="breakdown-label"><span class="swatch" style="background:' + cat.color + ';"></span>' + labelText + '</span>' +
+                    '<span class="breakdown-val tabular">' + fmtUsd(item.usd) + '<span class="breakdown-local">' + fmtLocal(item.local, c.symbol) + '</span></span>' +
+                  '</div>' +
+                  '<div class="mini-track"><div class="mini-fill" style="width:' + sharePct.toFixed(1) + '%;background:' + cat.color + ';"></div></div>' +
+                '</li>'
+              );
+            }).join("");
+
+            const notes = [];
+            if (m.addons.park) notes.push("Includes " + c.parkLabel);
+            if (m.addons.transit) notes.push(c.transitPassLabel);
+            if (m.addons.esim) notes.push(m.days + "-day unlimited eSIM");
+            const noteText = notes.length > 0
+              ? "Add-ons included: " + notes.join(" · ") + "."
+              : "Base ground costs only (no optional add-ons selected).";
+
+            return (
+              '<article class="city-card' + (isBest ? " is-best" : "") + '">' +
+                '<div class="city-head">' +
+                  '<div class="city-name-wrap">' +
+                    '<span class="city-dot" style="background:' + c.color + ';"></span>' +
+                    '<div>' +
+                      '<h3 class="city-name">' + c.name + '</h3>' +
+                      '<span class="city-country">' + c.country + ' · 1 USD = ' + c.fx.toLocaleString("en-US") + ' ' + c.currency + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  statusPill +
+                '</div>' +
+
+                '<div class="city-total-box">' +
+                  '<div class="city-usd tabular">' + fmtUsd(c.totalUsd) + '</div>' +
+                  '<div class="city-local tabular">' + fmtLocal(c.totalLocal, c.symbol) + ' ' + c.currency + '</div>' +
+                  '<div class="city-kpis tabular">' +
+                    '<span>Per person / day: <strong>' + fmtUsd(c.perPersonPerDayUsd) + '</strong></span>' +
+                    '<span>Land only: <strong>' + fmtUsd(c.landUsd) + '</strong></span>' +
+                  '</div>' +
+                '</div>' +
+
+                '<ul class="breakdown-list">' + rowsHtml + '</ul>' +
+                '<div class="city-footnote">' + noteText + '</div>' +
+              '</article>'
+            );
+          }).join("");
+        }
+
+        function applyPreset(key) {
+          const p = PRESETS[key];
+          if (!p) return;
+          state.travelers = p.travelers;
+          state.days = p.days;
+          state.style = p.style;
+          state.flightUsd = p.flightUsd;
+          state.jpyRate = p.jpyRate;
+          state.krwRate = p.krwRate;
+          state.addons = { park: p.addons.park, esim: p.addons.esim, transit: p.addons.transit };
+          state.activePreset = key;
+          render();
+        }
+
+        els.presetBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyPreset(btn.getAttribute("data-preset"));
+          });
+        });
+
+        els.styleBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.style = btn.getAttribute("data-style");
+            state.activePreset = null;
+            render();
+          });
+        });
+
+        els.travelersRange.addEventListener("input", function () {
+          state.travelers = clamp(els.travelersRange.value, 1, 6, 1);
+          state.activePreset = null;
+          render();
+        });
+
+        els.travelersMinus.addEventListener("click", function () {
+          state.travelers = Math.max(1, state.travelers - 1);
+          state.activePreset = null;
+          render();
+        });
+
+        els.travelersPlus.addEventListener("click", function () {
+          state.travelers = Math.min(6, state.travelers + 1);
+          state.activePreset = null;
+          render();
+        });
+
+        els.daysRange.addEventListener("input", function () {
+          state.days = clamp(els.daysRange.value, 3, 14, 5);
+          state.activePreset = null;
+          render();
+        });
+
+        els.daysMinus.addEventListener("click", function () {
+          state.days = Math.max(3, state.days - 1);
+          state.activePreset = null;
+          render();
+        });
+
+        els.daysPlus.addEventListener("click", function () {
+          state.days = Math.min(14, state.days + 1);
+          state.activePreset = null;
+          render();
+        });
+
+        els.flightInput.addEventListener("input", function () {
+          state.flightUsd = clamp(els.flightInput.value, 0, 15000, 0);
+          state.activePreset = null;
+          render();
+        });
+
+        els.jpyRateInput.addEventListener("input", function () {
+          const val = Number(els.jpyRateInput.value);
+          if (Number.isFinite(val) && val >= 50 && val <= 400) {
+            state.jpyRate = val;
+            state.activePreset = null;
+            render();
+          }
+        });
+
+        els.krwRateInput.addEventListener("input", function () {
+          const val = Number(els.krwRateInput.value);
+          if (Number.isFinite(val) && val >= 500 && val <= 3000) {
+            state.krwRate = val;
+            state.activePreset = null;
+            render();
+          }
+        });
+
+        els.resetFxBtn.addEventListener("click", function () {
+          state.jpyRate = DEFAULT_FX.jpy;
+          state.krwRate = DEFAULT_FX.krw;
+          els.jpyRateInput.value = String(DEFAULT_FX.jpy);
+          els.krwRateInput.value = String(DEFAULT_FX.krw);
+          render();
+          showToast("FX rates reset to 152 JPY / 1,400 KRW");
+        });
+
+        [
+          ["park", els.addonPark],
+          ["esim", els.addonEsim],
+          ["transit", els.addonTransit]
+        ].forEach(function (pair) {
+          pair[1].addEventListener("change", function () {
+            state.addons[pair[0]] = pair[1].checked;
+            state.activePreset = null;
+            render();
+          });
+        });
+
+        els.shareBtn.addEventListener("click", function () {
+          if (!lastCalc) return;
+          const text = buildShareText(lastCalc);
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast("Trip budget copied to clipboard!");
+            }).catch(function () {
+              fallbackCopy(text);
+            });
+          } else {
+            fallbackCopy(text);
+          }
+        });
+
+        function fallbackCopy(text) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast("Trip budget copied to clipboard!");
+          } catch (err) {
+            showToast("Copy failed — please copy manually.");
+          }
+          document.body.removeChild(ta);
+        }
+
+        render();
+      })();
+    }
+  </script>
+<!-- I18N_RUNTIME_START -->
+<script data-i18n-runtime="true">
+(function(){
+  var CFG = {"lang":"zh-tw","htmlLang":"zh-Hant","site":"japan-korea-trip-calc","canonicalUrl":"https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/","enUrl":"https://hwankatarinabluu.github.io/japan-korea-trip-calc/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"zh-tw/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc"],"sharePrefix":"","copiedToast":"","phrases":[["The calculator estimates five categories: round-trip flights per traveler, accommodations (hostel beds per person for backpacker style or double rooms for mid-range and luxury styles), daily food and cafes, local public transit and taxis, and sightseeing plus optional add-ons such as Universal Studios Japan, Tokyo DisneySea, DMZ day trips, unlimited travel eSIMs, and airport express passes.","涵蓋五大項目：每人來回機票、住宿費（背包客以單人床位計算，中階與奢華以雙人房計算）、每日餐飲與咖啡廳、當地大眾運輸與計程車，以及景點門票與選配項目（如日本環球影城、東京迪士尼海洋、DMZ 一日遊、不限流量 eSIM 與機場快線交通卡）。"],["Ground expenses such as hotels, restaurants, subway fares, and attraction tickets are priced in local currency (JPY in Tokyo and Osaka, KRW in Seoul). A weaker yen or won directly lowers your USD trip total, while international flights priced in USD stay fixed. You can edit both FX rates above to model currency shifts instantly.","飯店、餐廳、地鐵車資與景點門票等當地消費皆以當地幣別計價（東京與大阪為 JPY，首爾為 KRW）。日圓或韓元走貶會直接壓低你的美元總花費，但以美元計價的國際機票不受影響。你可隨時修改上方匯率即時模擬。"],["At 2026 reference exchange rates (1 USD = 152 JPY and 1 USD = 1,400 KRW), Seoul and Osaka are typically 12% to 18% cheaper than Tokyo for a 5-day mid-range trip. Hotel nightly rates in central Tokyo drive most of the price gap, while Seoul offers the lowest local transit and attraction costs.","以 2026 年參考匯率（1 美元 = 152 日圓、1,400 韓元）計算，5 天舒適中階行程中，首爾與大阪通常比東京便宜 12% 至 18%。價差主要來自東京市中心較高的飯店房價，而首爾則在當地交通與景點門票上最具價格優勢。"],["Some links in the Book \u0026 Save section above may be affiliate links. If you make a booking through these links, CalcBench may earn a small commission at no additional cost to you. All budget formulas, default prices, and city rankings are independent and user-editable.","上方預訂省錢區塊中的部分連結可能為聯盟行銷連結。透過連結預訂不會增加你的任何費用，CalcBench 則可能獲得少量分潤。所有預算公式、預設行情與城市排名均保持獨立並可自由編輯。"],["Compare real-world trip costs across Japan and South Korea in seconds. Adjust travelers, trip length, travel style, flights, local exchange rates, and add-ons to see which city fits your 2026 budget best.","幾秒內比較日本與韓國三大人氣城市的真實旅費！調整人數、天數、住宿風格、機票、即時匯率與加購項目，立即看出哪座城市最符合你的 2026 預算。"],["· Free browser-side calculators. Estimates are for planning purposes only; actual prices vary by season and booking date.","· 免費純瀏覽器計算機。試算金額僅供行程規劃參考，實際費用會依淡旺季與訂購日期而異。"],["Applied equally across Tokyo, Osaka, and Seoul for an apples-to-apples comparison. Set to $0 if booking with points.","三座城市套用相同機票基準以利公平比較；若使用哩程兌換或只想比較當地消費，請設為 $0。"],["Lock in Japan and South Korea hotels, rail passes, theme park tickets, and instant eSIMs ahead of peak seasons.","旺季出發前搶先搞定日韓飯店、鐵路周遊券、主題樂園門票與即買即用 eSIM。"],["Tune group size, stay duration, travel tier, and estimated round-trip airfare.","調整同行人數、停留天數、住宿等級與預估來回機票價格。"],["Local prices convert dynamically using your editable reference exchange rates.","當地物價會依照你編輯的參考匯率即時換算。"],["Editable reference rates (default 152 JPY / 1,400 KRW). Not a live bank quote.","可編輯參考匯率（預設 152 JPY / 1,400 KRW），非銀行即時掛牌報價。"],["Deep inventory of boutique stays and business hotels in Tokyo, Osaka \u0026 Seoul.","東京、大阪與首爾商務飯店、精品旅宿完整房源比價。"],["Mt. Fuji day trips, Kyoto walking tours, and Seoul street-food experiences.","富士山一日遊、京都深度散步與首爾街頭美食導覽。"],["Stacked by category so you can spot where Tokyo, Osaka, and Seoul diverge.","依費用類別堆疊呈現，一眼看懂東京、大阪與首爾的開銷差異。"],["Activate Japan or South Korea 5G data before landing—no physical SIM swap.","抵達前先開通日本／韓國 5G 行動上網，免換實體 SIM 卡。"],["What costs are included in this Tokyo vs Osaka vs Seoul budget calculator?","這款東京 vs. 大阪 vs. 首爾旅費計算機包含哪些花費？"],["How do JPY and KRW exchange rates affect my Japan vs Korea trip budget?","日圓與韓元匯率變動會如何影響我的日韓自由行預算？"],["Methodology and tips for budgeting a 2026 Japan or South Korea trip.","2026 日本與韓國自由行預算估算方式與省錢重點。"],["USJ, Tokyo DisneySea, DMZ tours, Narita Express \u0026 AREX tickets.","日本環球影城、東京迪士尼海洋、DMZ 行程、成田特快與 AREX 車票。"],["Narita Express / Haruka / AREX + subway pass (~$32–$55/person)","成田特快／HARUKA／AREX 機場鐵路＋地鐵券（約 $32–$55/人）"],["Compare East Asia flights, Shinkansen fares, and bundle deals.","比較東亞機票、新幹線車票與機加酒優惠方案。"],["Is Tokyo, Osaka, or Seoul cheaper for a 5-day trip in 2026?","2026 年 5 天自由行，東京、大阪還是首爾最省錢？"],["Base ground costs only (no optional add-ons selected).","僅含基本當地費用（未勾選加購項目）。"],["DisneySea / USJ / DMZ \u0026 Nami tour (~$75–$110/person)","迪士尼海洋／環球影城／DMZ 與南怡島行程（約 $75–$110/人）"],["2026 Tokyo vs Osaka vs Seoul Trip Budget Calculator","2026 東京 vs. 大阪 vs. 首爾自由行預算比較計算機"],["High-speed travel data per traveler (~$3–$3.50/day)","每位旅客高速行動上網（約 $3–$3.50/天）"],["Hotels calculated on nights stayed (days − 1)","住宿費用以實際入住晚數計算（天數 − 1）"],["Book \u0026 Save (Global Travel Essentials)","預訂省錢必備（旅遊票券與 eSIM）"],["Editable Reference FX Rates (1 USD =)","可編輯參考匯率（1 USD =）"],["FX rates reset to 152 JPY / 1,400 KRW","已重設匯率為 152 JPY / 1,400 KRW"],["Airport Express + City Transit Pass","機場快線＋市區交通卡"],["Copy failed — please copy manually.","複製失敗 — 請手動複製。"],["Round-Trip Flight per Person (USD)","每人來回機票預算（美元）"],["100% Browser-Side · Zero Sign-Up","100% 瀏覽器運算 · 免註冊"],["Trip budget copied to clipboard!","已複製旅遊預算摘要到剪貼簿！"],["USD · JPY · KRW Live Breakdown","USD · JPY · KRW 即時拆解"],["5★ design hotels, fine dining","五星設計飯店、精緻餐飲"],["Hostels, street food, metro","青旅、街邊美食、地鐵"],["3–4★ hotels, cafes, izakaya","3–4 星飯店、咖啡廳、居酒屋"],["FX Rates \u0026 Optional Add-Ons","匯率與選配加購項目"],["Total Cost Comparison (USD)","總旅費比較圖（美元）"],["AREX Express + Transit Card","AREX 機場快線＋交通卡"],["Frequently Asked Questions","常見問題"],["Copy Trip Budget to Share","複製旅遊預算分享"],["FTC Affiliate Disclosure:","聯盟行銷揭露聲明（FTC）："],["Tokyo vs Osaka vs Seoul","東京 vs. 大阪 vs. 首爾"],["Activities, Park \u0026 eSIM","行程、樂園與 eSIM"],["Narita Express + Subway","成田特快＋地鐵"],["Solo 5-Day Winter Trip","獨旅 5 天（冬季行程）"],["Couple 7-Day Mid-Range","情侶 7 天（舒適中階）"],["South Korean Won (KRW)","韓元（KRW）"],["DMZ / Nami Island Tour","DMZ／南怡島一日遊"],["Haruka Express + Metro","HARUKA 特急＋地鐵"],["Compare your own trip:","立即試算你的專屬行程："],["Day-Trip / Theme Park","主題樂園／一日遊"],["2026 Travel Baseline","2026 旅遊行情基準"],["Family of 4 (6 Days)","4 人家庭（6 天）"],["DisneySea / Mt. Fuji","迪士尼海洋／富士山"],["USJ / Kyoto Day Trip","環球影城／京都一日遊"],["Reset 2026 defaults","重設 2026 預設值"],["Unlimited eSIM Data","不限流量 eSIM 上網"],["Japanese Yen (JPY)","日圓（JPY）"],["AI Cost Calculator","AI 成本計算機"],["Mid-Range Comfort","舒適中階旅宿"],["Activities / eSIM","行程／eSIM"],["Transit + Express","交通＋機場快線"],["Activities \u0026 Park","行程與樂園"],["Activities \u0026 eSIM","行程與 eSIM"],["Per person / day:","每人每日："],["View eSIM plans →","查看 eSIM 方案 →"],["Explore passes →","查看票券 →"],["Flights \u0026 Hotels","機票與飯店"],["Compare hotels →","比較飯店 →"],["Boutique-Luxury","精品／奢華體驗"],["Best Value Pick","CP 值最高首選"],["Activities/eSIM","行程／eSIM"],["Quick Presets:","快速範本："],["Tickets \u0026 Rail","門票與鐵路交通"],["Browse tours →","瀏覽行程 →"],["Local Transit","當地交通"],["Check fares →","查詢票價 →"],["CalcBench Hub","CalcBench 首頁"],["AI Cost Calc","AI 成本"],["Trip Details","行程基本設定"],["Travel Style","旅遊風格"],["Food \u0026 Cafes","餐飲與咖啡廳"],["Guided Tours","當地一日遊"],["US Tax 2026","美國節稅 2026"],["Trip Length","旅遊天數"],["Asia Hotels","亞洲飯店比價"],["Travel eSIM","旅遊 eSIM 上網"],["South Korea","韓國"],["Backpacker","背包客／省錢派"],["Best Value","最划算"],["Land only:","不含機票（當地）："],["Travelers","旅遊人數"],["Flights","機票"],["Hotels","住宿"],["Tokyo","東京"],["Osaka","大阪"],["Seoul","首爾"],["Japan","日本"],["Hub","首頁"]],"patterns":[["^([0-9]+) travelers?$","$1 位旅客"],["^([0-9]+) days \\(([0-9]+) nights\\)$","$1 天（$2 晚）"],["^([0-9]+) hotel rooms? × ([0-9]+) nights?$","$1 間飯店房 × $2 晚"],["^([0-9]+) hostel beds? × ([0-9]+) nights?$","$1 張青旅床位 × $2 晚"],["^Total flights: (\\$[0-9,]+)$","機票總計：$1"],["^Hotels \\(([0-9]+)n\\)$","住宿（$1 晚）"],["^([^ ]+) is the best value at (\\$[0-9,]+) \\(([^)]+)\\)$","$1 最划算：$2（$3）"],["^Saves (\\$[0-9,]+) \\(([0-9.]+%)\\) vs ([^ ]+) and (\\$[0-9,]+) vs ([^ ]+) — (\\$[0-9,]+)/person/day\\.$","比$3省下 $1（$2），比$5省下 $4 — 每人每日 $6。"],["^\\+(\\$[0-9,]+) vs (.+)$","比$2多 +$1"],["Add-ons included: ","已含加購項目："],["Includes ","包含"],["([0-9]+)-day unlimited eSIM","$1 天不限流量 eSIM"],["2026 East Asia Trip Budget \\(([0-9]+) travelers?, ([0-9]+) days, ([^)]+)\\)","2026 東亞自由行預算（$1 人、$2 天、$3）"],["FX: 1 USD = ([0-9,]+) JPY \\| ([0-9,]+) KRW · Flights: (\\$[0-9,]+)/person","匯率：1 USD = $1 JPY | $2 KRW · 機票：$3/人"],["/person/day","/人/天"],["\\[Best Value\\]","[最划算]"],["Best Value Pick: ([^ ]+) \\(saves (\\$[0-9,]+) vs ([^)]+)\\)","CP 值首選：$1（比$3省 $2）"]]};
+  window.__CALCBENCH_I18N__ = CFG;
+  var compiledPatterns = (CFG.patterns || []).map(function(p){ return [new RegExp(p[0], p[2] || 'g'), p[1]]; });
+  function translateString(str) {
+    if (typeof str !== 'string' || !str.trim()) return str;
+    var lead = (str.match(/^\s*/) || [''])[0];
+    var trail = (str.match(/\s*$/) || [''])[0];
+    var collapsed = str.trim().replace(/\s+/g, ' ');
+    for (var i = 0; i < CFG.phrases.length; i++) {
+      if (collapsed === CFG.phrases[i][0]) return lead + CFG.phrases[i][1] + trail;
+    }
+    var out = str;
+    for (var j = 0; j < CFG.phrases.length; j++) {
+      if (out.indexOf(CFG.phrases[j][0]) !== -1) {
+        out = out.split(CFG.phrases[j][0]).join(CFG.phrases[j][1]);
+      }
+    }
+    for (var k = 0; k < compiledPatterns.length; k++) {
+      out = out.replace(compiledPatterns[k][0], compiledPatterns[k][1]);
+    }
+    return out;
+  }
+  function localizeUrlText(str) {
+    if (typeof str !== 'string') return str;
+    var out = str;
+    for (var i = 0; i < CFG.siteSlugs.length; i++) {
+      var base = CFG.baseOrigin + '/' + CFG.siteSlugs[i] + '/';
+      var localized = base + CFG.pathPrefix;
+      if (out.indexOf(base) !== -1 && out.indexOf(localized) === -1) {
+        out = out.split(base).join(localized);
+      }
+    }
+    return out;
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    var origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = function(text) {
+      var localized = localizeUrlText(translateString(String(text || '')));
+      return origWrite(localized);
+    };
+  }
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1 };
+  var translating = false;
+  function walkNode(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      var parent = root.parentElement;
+      if (!parent || SKIP_TAGS[parent.tagName] || parent.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) return;
+      var next = translateString(root.nodeValue);
+      if (next !== root.nodeValue) root.nodeValue = next;
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (SKIP_TAGS[root.tagName] || (root.classList && (root.classList.contains('cb-lang-bar') || root.classList.contains('cb-legal-top') || root.classList.contains('cb-legal-footer')))) return;
+    if (root.tagName === 'A' && root.hasAttribute('href')) {
+      var href = root.getAttribute('href');
+      var nextHref = localizeUrlText(href);
+      if (nextHref !== href) root.setAttribute('href', nextHref);
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (!p || SKIP_TAGS[p.tagName] || p.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) continue;
+      var v = translateString(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  function runPass(target) {
+    if (translating) return;
+    translating = true;
+    try { walkNode(target || document.body); } finally { translating = false; }
+  }
+  runPass(document.body);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ runPass(document.body); });
+  }
+  if (typeof MutationObserver === 'function' && document.body) {
+    var obs = new MutationObserver(function(muts) {
+      if (translating) return;
+      translating = true;
+      try {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === 'characterData') {
+            walkNode(m.target);
+          } else if (m.addedNodes && m.addedNodes.length) {
+            for (var j = 0; j < m.addedNodes.length; j++) walkNode(m.addedNodes[j]);
+          }
+        }
+      } finally {
+        translating = false;
+      }
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+})();
+</script>
+<!-- I18N_RUNTIME_END -->
+</body>
+</html>
